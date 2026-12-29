@@ -1,17 +1,7 @@
+import { EmptyCard } from './EmptyCard.jsx';
+
 export function RouteTimeline({ trainInfo, liveStatus }) {
-  if (!trainInfo) return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5">
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2">
-          <span className="text-blue-500">🛤</span>
-          <span className="text-sm font-bold text-slate-700">Train Route &amp; Live Progress</span>
-        </div>
-      </div>
-      <div className="flex items-center justify-center py-10 text-sm text-slate-400">
-        Select a train to see the route
-      </div>
-    </div>
-  );
+  if (!trainInfo) return <EmptyCard title="Train Route & Live Progress" icon="🛤" message="Select a train to see the route" />;
 
   const halts       = (trainInfo.stops ?? []).filter(s => s.isHalt);
   const dist        = liveStatus?.distanceFromOriginKm

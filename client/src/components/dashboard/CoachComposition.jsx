@@ -1,12 +1,7 @@
+import { EmptyCard } from './EmptyCard.jsx';
+
 export function CoachComposition({ trainInfo }) {
-  const empty = (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5">
-      <Header />
-      <div className="flex items-center justify-center py-8 text-sm text-slate-400">
-        {trainInfo ? 'No coach data available' : 'Select a train'}
-      </div>
-    </div>
-  );
+  const empty = <EmptyCard title="Coach Composition" icon="🚃" message={trainInfo ? 'No coach data available' : 'Select a train'} />;
 
   if (!trainInfo) return empty;
 

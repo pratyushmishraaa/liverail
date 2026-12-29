@@ -1,13 +1,7 @@
+import { EmptyCard } from './EmptyCard.jsx';
+
 export function UpcomingStops({ trainInfo, liveStatus }) {
-  if (!trainInfo) return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5">
-      <div className="flex items-center gap-2 mb-4">
-        <span className="text-blue-500">🕐</span>
-        <span className="text-sm font-bold text-slate-700">Upcoming Stops</span>
-      </div>
-      <div className="flex items-center justify-center py-8 text-sm text-slate-400">No data</div>
-    </div>
-  );
+  if (!trainInfo) return <EmptyCard title="Upcoming Stops" icon="🕐" message="No upcoming stops data" />;
 
   const dist      = liveStatus?.distanceFromOriginKm
                  ?? liveStatus?.currentLocation?.distanceFromOriginKm ?? 0;
