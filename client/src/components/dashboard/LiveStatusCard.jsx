@@ -1,24 +1,17 @@
+import { EmptyCard } from './EmptyCard.jsx';
+import { LiveBadge } from './LiveBadge.jsx';
+
 export function LiveStatusCard({ trainInfo, liveStatus, loading }) {
   if (loading) return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 flex items-center justify-center h-48">
+    <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 flex items-center justify-center h-48">
       <div className="flex flex-col items-center gap-3">
-        <div className="w-6 h-6 rounded-full border-2 border-blue-500/20 border-t-blue-500 animate-spin" />
+        <div className="w-6 h-6 rounded-full border-2 border-[#1B4332]/20 border-t-[#1B4332] animate-spin" />
         <span className="text-sm text-slate-400">Loading train data…</span>
       </div>
     </div>
   );
 
-  if (!trainInfo) return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5">
-      <div className="flex items-center gap-2 mb-4">
-        <span className="text-sm font-bold text-slate-700">Live Train Status</span>
-      </div>
-      <div className="flex flex-col items-center justify-center py-8 text-center">
-        <div className="text-3xl mb-3 opacity-30">🚆</div>
-        <div className="text-sm text-slate-400">Search for a train to see live status</div>
-      </div>
-    </div>
-  );
+  if (!trainInfo) return <EmptyCard title="Live Train Status" icon="🚆" message="Search for a train to see live status" />;
 
   const loc    = liveStatus?.currentLocation;
   const speed  = Math.round(loc?.speedKmh ?? 0);
